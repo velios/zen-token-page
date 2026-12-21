@@ -20,8 +20,8 @@ test("serves the token page with isolated local assets", async () => {
 });
 
 test("serves local OAuth mode and rejects unknown paths", async () => {
-  const script = await (await fetch(base + "/app.js")).text();
+  const script = await (await fetch(`${base}/app.js`)).text();
   expect(script).toContain("http://localhost:3000");
   expect(script).toContain("/oauth2/token/");
-  expect((await fetch(base + "/token")).status).toBe(404);
+  expect((await fetch(`${base}/token`)).status).toBe(404);
 });

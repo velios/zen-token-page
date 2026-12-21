@@ -82,9 +82,9 @@ function render() {
     button.className = "account";
     button.setAttribute("aria-pressed", String(account.id === selected?.id));
     const name = document.createElement("span");
-    name.textContent = account.login || "Аккаунт " + account.id;
+    name.textContent = account.login || `Аккаунт ${account.id}`;
     const id = document.createElement("small");
-    id.textContent = account.id ? "ID " + account.id : "Не сохранён";
+    id.textContent = account.id ? `ID ${account.id}` : "Не сохранён";
     button.append(name, id);
     button.onclick = () => {
       activeId = account.id;
@@ -107,7 +107,7 @@ function render() {
 }
 
 function authorizeUrl(state) {
-  if (!localMode) return "/auth?state=" + encodeURIComponent(state);
+  if (!localMode) return `/auth?state=${encodeURIComponent(state)}`;
   const target = new URL(localOAuth.authorizeUrl);
   target.search = new URLSearchParams({
     response_type: "code",
@@ -165,7 +165,7 @@ function beginLogin() {
       .replaceAll("/", "_")
       .replace(/=+$/, "");
     sessionStorage.setItem(oauthKey, random);
-    location.assign(authorizeUrl("token:" + random));
+    location.assign(authorizeUrl(`token:${random}`));
   } catch {
     say(
       "Браузер не сохранил данные для входа. Проверьте настройки и попробуйте ещё раз.",
@@ -229,8 +229,8 @@ render();
   try {
     expected = sessionStorage.getItem(oauthKey);
     sessionStorage.removeItem(oauthKey);
-  } catch {}
-  if (!expected || params.get("state") !== "token:" + expected) {
+  } catch {} // eslint-disable-line no-empty
+  if (!expected || params.get("state") !== `token:${expected}`) {
     say("Проверка входа не прошла. Начните заново.");
     return;
   }
@@ -249,7 +249,7 @@ render();
         redirect: "error",
         referrerPolicy: "no-referrer",
         headers: {
-          authorization: "Bearer " + accessToken,
+          authorization: `Bearer ${accessToken}`,
           "content-type": "application/json",
         },
         body: JSON.stringify({

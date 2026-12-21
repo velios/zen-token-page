@@ -1,3 +1,15 @@
 [fmt]
 sortImports = true
 ignorePatterns = ["AGENTS.md"]
+
+[lint]
+typeAware = true
+
+[lint.rules]
+"eqeqeq" = ["error", "smart"]
+"no-unreachable" = "error"
+"no-dupe-keys" = "error"
+"array-callback-return" = "error"
+"prefer-template" = "error"
+"prefer-regex-literals" = "error"
+"@typescript-eslint/no-non-null-assertion" = "warn"
